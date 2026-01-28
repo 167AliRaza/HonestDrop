@@ -32,12 +32,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, []);
 
   const login = async (email: string, password: string) => {
-    // Simulated API call
     return new Promise<void>((resolve, reject) => {
       setTimeout(() => {
         if (email && password) {
           const mockUser: User = {
-            id: 'u-123',
+            id: 'u-' + Math.random().toString(36).substr(2, 9),
             name: email.split('@')[0],
             email: email,
             avatar: `https://api.dicebear.com/7.x/avataaars/svg?seed=${email}`
@@ -61,7 +60,31 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const register = async (name: string, email: string, password: string) => {
-    return login(email, password); // Simple override for demo
+    return new Promise<void>((resolve, reject) => {
+      setTimeout(() => {
+        if (name && email && password) {
+          const mockUser: User = {
+            id: 'u-' + Math.random().toString(36).substr(2, 9),
+            name: name,
+            email: email,
+            avatar: `https://api.dicebear.com/7.x/avataaars/svg?seed=${email}`
+          };
+          const mockToken = generateMockToken();
+          
+          localStorage.setItem('hd_token', mockToken);
+          localStorage.setItem('hd_user', JSON.stringify(mockUser));
+          
+          setAuth({
+            user: mockUser,
+            token: mockToken,
+            isAuthenticated: true,
+          });
+          resolve();
+        } else {
+          reject(new Error("Registration failed. Please provide all details."));
+        }
+      }, 1000);
+    });
   };
 
   const logout = () => {

@@ -60,7 +60,7 @@ const Navbar = ({ cartCount, onOpenCart, onNavigate }: { cartCount: number, onOp
             </div>
           ) : (
             <button 
-              onClick={() => onNavigate('login')} 
+              onClick={() => onNavigate('auth')} 
               className="px-6 py-2.5 bg-amber-950 text-white rounded-full text-[10px] font-black uppercase tracking-widest hover:bg-amber-800 transition-all shadow-lg active:scale-95"
             >
               Join the Hive
@@ -513,8 +513,10 @@ const Profile = () => {
   );
 };
 
-const LoginModal = ({ onNavigate }: { onNavigate: (p: string) => void }) => {
-  const { login } = useAuth();
+const AuthPage = ({ onNavigate }: { onNavigate: (p: string) => void }) => {
+  const { login, register } = useAuth();
+  const [isLogin, setIsLogin] = useState(true);
+  const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
@@ -525,63 +527,99 @@ const LoginModal = ({ onNavigate }: { onNavigate: (p: string) => void }) => {
     setLoading(true);
     setError('');
     try {
-      await login(email, password);
+      if (isLogin) {
+        await login(email, password);
+      } else {
+        await register(name, email, password);
+      }
       onNavigate('home');
-    } catch (err) {
-      setError('Invalid email or password. Please try again.');
+    } catch (err: any) {
+      setError(err.message || 'Something went wrong. Please try again.');
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <main className="pt-20 min-h-screen flex items-center justify-center px-4 bg-amber-50/20">
-      <div className="w-full max-w-lg bg-white rounded-[4rem] shadow-2xl p-16 border border-amber-100">
-        <div className="text-center mb-12">
-          <div className="w-20 h-20 bg-amber-100 rounded-3xl flex items-center justify-center text-amber-600 mx-auto mb-8 shadow-inner shadow-amber-200">
-            <i className="fas fa-user-shield text-3xl"></i>
+    <main className="pt-20 min-h-screen flex items-center justify-center px-4 bg-amber-50/20 relative overflow-hidden">
+      {/* Decorative Elements */}
+      <div className="absolute top-1/4 -left-20 w-64 h-64 bg-amber-300/10 rounded-full blur-[80px]"></div>
+      <div className="absolute bottom-1/4 -right-20 w-80 h-80 bg-amber-500/10 rounded-full blur-[100px]"></div>
+
+      <div className="w-full max-w-xl bg-white rounded-[4rem] shadow-2xl p-12 md:p-16 border border-amber-100 relative z-10 animate-in fade-in zoom-in-95 duration-500">
+        <div className="text-center mb-10">
+          <div className="w-24 h-24 bg-amber-50 rounded-[2.5rem] flex items-center justify-center text-amber-600 mx-auto mb-10 shadow-inner shadow-amber-200/50">
+            <i className={`fas ${isLogin ? 'fa-user-lock' : 'fa-user-plus'} text-4xl`}></i>
           </div>
-          <h2 className="text-4xl font-bold text-amber-950 mb-4">The Hive Awaits</h2>
-          <p className="text-amber-900/40 serif italic text-sm">Welcome back to Honest Drop.</p>
+          <h2 className="text-5xl font-bold text-amber-950 mb-4">{isLogin ? 'The Hive Awaits' : 'Join the Colony'}</h2>
+          <p className="text-amber-900/40 serif italic text-base">
+            {isLogin ? 'Welcome back to Honest Drop.' : 'Start your journey towards pure excellence.'}
+          </p>
         </div>
 
         {error && (
-          <div className="mb-8 p-5 bg-red-50 text-red-600 text-sm rounded-2xl border border-red-100 flex items-center space-x-4">
-            <i className="fas fa-exclamation-triangle"></i>
+          <div className="mb-10 p-5 bg-red-50 text-red-600 text-sm rounded-3xl border border-red-100 flex items-center space-x-4 animate-in slide-in-from-top-4">
+            <i className="fas fa-exclamation-circle text-lg"></i>
             <span className="font-semibold">{error}</span>
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-8">
+        <form onSubmit={handleSubmit} className="space-y-6">
+          {!isLogin && (
+             <div className="space-y-3">
+                <label className="text-[10px] font-black text-amber-950 uppercase tracking-[0.3em] ml-4">Full Name</label>
+                <input 
+                  required
+                  type="text" 
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  className="w-full bg-amber-50/30 border border-amber-100 rounded-3xl py-5 px-8 focus:outline-none focus:ring-4 focus:ring-amber-500/10 transition-all placeholder:text-amber-950/20 text-lg"
+                  placeholder="Bee Enthusiast"
+                />
+             </div>
+          )}
           <div className="space-y-3">
-            <label className="text-[10px] font-black text-amber-950 uppercase tracking-[0.3em] ml-2">Email Identity</label>
+            <label className="text-[10px] font-black text-amber-950 uppercase tracking-[0.3em] ml-4">Email Identity</label>
             <input 
               required
               type="email" 
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full bg-amber-50/30 border border-amber-100 rounded-2xl py-5 px-8 focus:outline-none focus:ring-4 focus:ring-amber-500/10 transition-all placeholder:text-amber-950/20"
+              className="w-full bg-amber-50/30 border border-amber-100 rounded-3xl py-5 px-8 focus:outline-none focus:ring-4 focus:ring-amber-500/10 transition-all placeholder:text-amber-950/20 text-lg"
               placeholder="name@email.com"
             />
           </div>
           <div className="space-y-3">
-            <label className="text-[10px] font-black text-amber-950 uppercase tracking-[0.3em] ml-2">Secret Code</label>
+            <label className="text-[10px] font-black text-amber-950 uppercase tracking-[0.3em] ml-4">Secret Code</label>
             <input 
               required
               type="password" 
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full bg-amber-50/30 border border-amber-100 rounded-2xl py-5 px-8 focus:outline-none focus:ring-4 focus:ring-amber-500/10 transition-all placeholder:text-amber-950/20"
+              className="w-full bg-amber-50/30 border border-amber-100 rounded-3xl py-5 px-8 focus:outline-none focus:ring-4 focus:ring-amber-500/10 transition-all placeholder:text-amber-950/20 text-lg"
               placeholder="••••••••"
             />
           </div>
           <button 
             disabled={loading}
-            className="w-full py-6 bg-amber-950 text-white rounded-3xl font-bold shadow-2xl shadow-amber-950/20 hover:bg-amber-800 transition-all hover:scale-[1.02] active:scale-95 disabled:opacity-50 text-lg"
+            className="w-full py-6 bg-amber-950 text-white rounded-3xl font-bold shadow-2xl shadow-amber-950/20 hover:bg-amber-800 transition-all hover:scale-[1.01] active:scale-[0.98] disabled:opacity-50 text-xl mt-4"
           >
-            {loading ? <i className="fas fa-spinner fa-spin mr-3"></i> : 'Enter Hive'}
+            {loading ? <i className="fas fa-spinner fa-spin mr-3"></i> : (isLogin ? 'Enter Hive' : 'Secure Entry')}
           </button>
         </form>
+
+        <div className="mt-12 text-center">
+          <button 
+            onClick={() => { setIsLogin(!isLogin); setError(''); }}
+            className="text-amber-900/60 hover:text-amber-950 transition-colors text-sm font-semibold"
+          >
+            {isLogin ? (
+              <>Don't have an identity yet? <span className="text-amber-600 font-black uppercase tracking-widest text-[10px] ml-1">Sign Up</span></>
+            ) : (
+              <>Already part of the colony? <span className="text-amber-600 font-black uppercase tracking-widest text-[10px] ml-1">Log In</span></>
+            )}
+          </button>
+        </div>
       </div>
     </main>
   );
@@ -633,7 +671,7 @@ const App = () => {
   const handleCheckout = () => {
     if (!isAuthenticated) {
       setIsCartOpen(false);
-      setCurrentPage('login');
+      setCurrentPage('auth');
       alert("Please join the hive to complete your purchase!");
     } else {
       alert("Purchase successful! Your Honest Drops are on their way.");
@@ -647,7 +685,7 @@ const App = () => {
       case 'home': return <Home products={products} onAddToCart={addToCart} onQuickView={setSelectedProduct} onNavigate={setCurrentPage} />;
       case 'about': return <About />;
       case 'profile': return <Profile />;
-      case 'login': return <LoginModal onNavigate={setCurrentPage} />;
+      case 'auth': return <AuthPage onNavigate={setCurrentPage} />;
       default: return <Home products={products} onAddToCart={addToCart} onQuickView={setSelectedProduct} onNavigate={setCurrentPage} />;
     }
   };
