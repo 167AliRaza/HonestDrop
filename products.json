@@ -1,0 +1,53 @@
+
+[
+  {
+    "id": "hd-001",
+    "name": "Wildflower Gold",
+    "description": "A complex blend of nectar from high-altitude wildflowers. Sweet, floral, and packed with antioxidants.",
+    "price": 24.99,
+    "image": "https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&q=80&w=800",
+    "category": "Raw",
+    "benefits": ["Immune Support", "Natural Energy", "Allergy Relief"],
+    "stock": 45
+  },
+  {
+    "id": "hd-002",
+    "name": "Creamed Clover",
+    "description": "Smooth, spreadable perfection. Our clover honey is whipped into a velvety texture that melts on the tongue.",
+    "price": 19.99,
+    "image": "https://images.unsplash.com/photo-1558583055-d7ac00b1adca?auto=format&fit=crop&q=80&w=800",
+    "category": "Infused",
+    "benefits": ["Easy Digestibility", "Vitamin Rich", "Great for Kids"],
+    "stock": 30
+  },
+  {
+    "id": "hd-003",
+    "name": "Deep Forest Manuka",
+    "description": "Rare medical-grade honey with an MGO rating of 500+. The ultimate superfood for healing.",
+    "price": 89.99,
+    "image": "https://images.unsplash.com/photo-1471943311424-646960669fbc?auto=format&fit=crop&q=80&w=800",
+    "category": "Medical",
+    "benefits": ["Antibacterial", "Digestive Health", "Wound Care"],
+    "stock": 12
+  },
+  {
+    "id": "hd-004",
+    "name": "Smoked Acacia",
+    "description": "Light, translucent honey cold-smoked over cherrywood for a unique savory-sweet profile.",
+    "price": 32.50,
+    "image": "https://images.unsplash.com/photo-1584306670957-acf935f5033c?auto=format&fit=crop&q=80&w=800",
+    "category": "Artisan",
+    "benefits": ["Unique Flavor", "Low Glycemic", "Chef's Choice"],
+    "stock": 25
+  },
+  {
+    "id": "hd-005",
+    "name": "Lavender Infusion",
+    "description": "Directly infused with organic lavender buds. A soothing companion for evening tea.",
+    "price": 28.00,
+    "image": "https://images.unsplash.com/photo-1590779033100-9f60a05a013d?auto=format&fit=crop&q=80&w=800",
+    "category": "Infused",
+    "benefits": ["Stress Relief", "Sleep Aid", "Antiseptic"],
+    "stock": 20
+  }
+]
